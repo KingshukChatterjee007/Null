@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --color-accent: #6366f1;
+  --color-accent-hover: #818cf8;
+  --color-surface-0: #191919; /* Main editor bg */
+  --color-surface-1: #202020; /* Sidebar bg */
+  --color-surface-2: #2A2A2A; /* Hover bg */
+  --color-surface-3: #333333; /* Active bg */
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-hover: rgba(255, 255, 255, 0.15);
+}
+
+/* ---- Reset & Base ---- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-surface-0);
+  color: #e4e4e7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+}
+
+/* ---- Custom Scrollbar ---- */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---- Glass Panels ---- */
+.glass-sidebar {
+  background: var(--color-surface-1);
+  border-right: 1px solid var(--color-border);
+}
+
+.glass-topbar {
+  background: var(--color-surface-0);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ---- TipTap Prose ---- */
+.tiptap {
+  outline: none;
+  min-height: 100%;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.81);
+}
+
+.tiptap > *:first-child {
+  margin-top: 0;
+}
+
+.tiptap p {
+  margin: 0.5em 0;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  color: #3f3f46;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.tiptap h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 1.5em 0 0.5em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.tiptap h2 {
+  font-size: 1.75em;
+  font-weight: 600;
+  color: #eeeeee;
+  margin: 1.2em 0 0.4em;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.tiptap h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 1em 0 0.3em;
+  line-height: 1.3;
+}
+
+.tiptap strong {
+  color: #fafafa;
+  font-weight: 600;
+}
+
+.tiptap em {
+  color: #d4d4d8;
+}
+
+.tiptap code {
+  background: rgba(255, 255, 255, 0.1);
+  color: #eb5757;
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.tiptap pre {
+  position: relative;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tiptap pre code {
+  background: none;
+  color: #d4d4d8;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+/* Syntax highlighting colors */
+.tiptap pre .hljs-keyword { color: #c084fc; }
+.tiptap pre .hljs-string { color: #86efac; }
+.tiptap pre .hljs-number { color: #fbbf24; }
+.tiptap pre .hljs-function { color: #93c5fd; }
+.tiptap pre .hljs-title { color: #93c5fd; }
+.tiptap pre .hljs-params { color: #d4d4d8; }
+.tiptap pre .hljs-comment { color: #52525b; font-style: italic; }
+.tiptap pre .hljs-built_in { color: #fca5a5; }
+.tiptap pre .hljs-attr { color: #a5b4fc; }
+.tiptap pre .hljs-tag { color: #f87171; }
+.tiptap pre .hljs-name { color: #f87171; }
+.tiptap pre .hljs-selector-class { color: #fbbf24; }
+.tiptap pre .hljs-selector-tag { color: #c084fc; }
+.tiptap pre .hljs-property { color: #a5b4fc; }
+
+.tiptap ul, .tiptap ol {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+.tiptap li {
+  margin: 0.15em 0;
+}
+
+.tiptap li::marker {
+  color: #52525b;
+}
+
+.tiptap ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.tiptap ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.tiptap ul[data-type="taskList"] li label {
+  margin-top: 3px;
+}
+
+.tiptap ul[data-type="taskList"] li label input[type="checkbox"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #3f3f46;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.tiptap ul[data-type="taskList"] li label input[type="checkbox"]:checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.tiptap ul[data-type="taskList"] li label input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -1px;
+  left: 2px;
+  font-size: 11px;
+  color: white;
+  font-weight: 700;
+}
+
+.tiptap ul[data-type="taskList"] li[data-checked="true"] > div > p {
+  text-decoration: line-through;
+  color: #52525b;
+}
+
+.tiptap blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: #a1a1aa;
+}
+
+.tiptap hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 1.5rem 0;
+}
+
+.tiptap a {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tiptap a:hover {
+  color: #c7d2fe;
+}
+
+/* ---- Focus Ring Utility ---- */
+.focus-ring:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline-offset: 2px;
+}
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* ---- Highlight.js (Atom One Dark) ---- */
+.hljs { color: #abb2bf; }
+.hljs-comment, .hljs-quote { color: #5c6370; font-style: italic; }
+.hljs-doctag, .hljs-keyword, .hljs-formula { color: #c678dd; }
+.hljs-section, .hljs-name, .hljs-selector-tag, .hljs-deletion, .hljs-subst { color: #e06c75; }
+.hljs-literal { color: #56b6c2; }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute, .hljs-meta-string { color: #98c379; }
+.hljs-built_in, .hljs-class .hljs-title { color: #e6c07b; }
+.hljs-attr, .hljs-variable, .hljs-template-variable, .hljs-type, .hljs-selector-class, .hljs-selector-attr, .hljs-selector-pseudo, .hljs-number { color: #d19a66; }
+.hljs-symbol, .hljs-bullet, .hljs-link, .hljs-meta, .hljs-selector-id, .hljs-title { color: #61aeee; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+.hljs-link { text-decoration: underline; }
